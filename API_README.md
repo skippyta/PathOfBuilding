@@ -29,7 +29,7 @@ diagnostics are written to stderr.
 Upon startup, the server sends a ready message to stdout:
 
 ```json
-{"ok":true,"ready":true,"version":{"number":"2.67.2","protocolVersion":"2.2.0","engineBaseRevision":"e5917f81fd64c10d9bc816c410da395ed18e57ba","capabilities":["get_stats","set_tree","..."]}}
+{"ok":true,"ready":true,"version":{"number":"2.69.1","protocolVersion":"2.2.0","engineBaseRevision":"11929ff38506da149e3c4b1f1926a8291eee1267","capabilities":["get_stats","set_tree","..."]}}
 ```
 
 ### Sending Commands
@@ -78,12 +78,12 @@ Get version information about Path of Building and the API.
 {
   "ok":true,
   "version":{
-    "number":"3.x.x",
+    "number":"2.69.1",
     "branch":"dev",
     "platform":"linux",
     "apiVersion":"2.2.0",
     "protocolVersion":"2.2.0",
-    "engineBaseRevision":"e5917f81fd64c10d9bc816c410da395ed18e57ba",
+    "engineBaseRevision":"11929ff38506da149e3c4b1f1926a8291eee1267",
     "capabilities":["get_stats","set_tree","..."]
   }
 }
@@ -725,7 +725,7 @@ For issues specific to this API implementation, please open an issue on the fork
 
 ## Audited 3.29 engine update
 
-The bridge now targets upstream release v2.67.2 (b32759ab). Protocol and API
+The bridge targeted upstream release v2.67.2 (b32759ab). Protocol and API
 remain 2.2.0. Tree metadata comes from the loaded passive specification, not
 the unrelated targetVersion save-format marker. Headless jewel loading bypasses
 shared binary caches after the upstream loader refactor.
@@ -735,7 +735,7 @@ headless inflater accepts it without requiring development-library symlinks.
 
 ### 2026-11-15 upstream development refresh
 
-The bridge targets upstream default branch `dev` at
+The bridge targeted upstream default branch `dev` at
 `e5917f81fd64c10d9bc816c410da395ed18e57ba` (142 commits after release 2.67.2).
 The upstream manifest still reports 2.67.2; the default passive tree is now
 `3_30`. Consumers must audit the exact upstream revision, not the version string.
@@ -744,3 +744,12 @@ API and protocol remain 2.2.0. Historical build specs retain their explicit tree
 The wrapper loads upstream `_SimpleGraphic.def.lua` and overrides only bridge IO:
 JSON-only stdout, script-path resolution, compressed Timeless Jewel inputs and
 read-only cache behavior. Callback state follows upstream `__mainObject__`.
+
+### 2026-12-28 upstream development refresh
+
+The bridge tracks upstream `dev` at
+`11929ff38506da149e3c4b1f1926a8291eee1267`, 71 commits after the November
+base. The manifest reports 2.69.1. The default tree remains `3_30` and the
+API and protocol remain 2.2.0. Pin the exact fork commit and check
+`engineBaseRevision` on startup. Revalidate saved builds before reusing
+results from another engine revision.

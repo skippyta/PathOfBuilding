@@ -11,6 +11,7 @@ inspect.lua
 # Application files
 Builds/
 *.cfg
+!/manifest.cfg
 Settings.xml
 
 # Testing
@@ -18,6 +19,7 @@ luajit/
 spec/test_results.log
 spec/test_generation.log
 src/luacov.stats.out
+/src/profiler.log
 runtime/lua/debugger.lua
 
 # Release
